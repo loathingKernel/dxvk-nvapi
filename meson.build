@@ -7,6 +7,11 @@ project('dxvk-nvapi',
   version : 'v0.9.2',
   meson_version : '>= 0.58.0')
 
+vkreflex_layer = get_option('vkreflex_layer')
+if vkreflex_layer and target_machine.system() == 'linux'
+  subdir('layer')
+else
+
 cpp = meson.get_compiler('cpp')
 
 dxvk_is_msvc = cpp.get_argument_syntax() == 'msvc'
@@ -78,4 +83,6 @@ subdir('src')
 enable_tests = get_option('enable_tests')
 if enable_tests and dxvk_cpu_family == 'x86_64' # compiling tests for x86 fails, dunno why...
   subdir('tests')
+endif
+
 endif

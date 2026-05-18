@@ -1,11 +1,3 @@
-project(
-    'dxvk-nvapi-vkreflex-layer',
-    ['cpp'],
-    default_options: ['cpp_std=c++20'],
-    version: 'v0.9.2',
-    meson_version: '>= 1.0',
-)
-
 version = vcs_tag(
     command: ['git', 'describe', '--always', '--tags', '--dirty=+'],
     input: '../version.h.in',
